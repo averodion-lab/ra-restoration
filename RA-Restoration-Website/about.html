@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | RA Restoration</title>
+  <meta name="description" content="RA Restoration was built on a passion for automotive perfection in Central Florida. 500+ happy clients, 5-star rated, 100% mobile service — we come to you." />
+  <link rel="icon" type="image/jpeg" href="images/logo-new.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/shared.css" />
+  <style>
+    /* ─── STORY ─── */
+    .story-section { padding: 100px 60px; border-bottom: 1px solid var(--border); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+
+    .story-items { display: flex; flex-direction: column; gap: 52px; }
+    .story-item { display: flex; gap: 32px; align-items: flex-start; }
+    .story-bar { width: 3px; min-height: 60px; background: rgba(255,255,255,0.18); flex-shrink: 0; border-radius: 2px; }
+    .story-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-dim); margin-bottom: 10px; }
+    .story-text { font-size: 1.1rem; color: var(--white); line-height: 1.65; }
+
+    .story-image { position: sticky; top: 100px; }
+    .story-image img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; filter: brightness(0.85); display: block; }
+
+    /* ─── STATS ─── */
+    .stats-section { padding: 100px 60px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-top: 60px; }
+    .stat-box { background: var(--card); padding: 48px 32px; text-align: center; transition: background 0.25s; }
+    .stat-box:hover { background: var(--card2); }
+    .stat-num { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 10px; }
+    .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-dim); }
+
+    /* ─── VALUES ─── */
+    .values-section { padding: 100px 60px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 60px; }
+    .value-card { background: var(--bg); padding: 48px 36px; transition: background 0.25s; }
+    .value-card:hover { background: var(--card2); }
+    .value-icon { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .value-icon svg { width: 22px; height: 22px; stroke: white; fill: none; stroke-width: 1.5; }
+    .value-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); margin-bottom: 12px; }
+    .value-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+
+    /* ─── CTA ─── */
+    .about-cta { padding: 100px 60px; text-align: center; border-top: 1px solid var(--border); }
+    .about-cta h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; margin-bottom: 16px; }
+    .about-cta p { font-size: 1rem; color: var(--gray); margin-bottom: 40px; }
+    .about-cta-actions { display: flex; gap: 16px; justify-content: center; }
+
+    @media (max-width: 1024px) {
+      .story-grid { grid-template-columns: 1fr; gap: 60px; }
+      .story-image { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .story-section, .stats-section, .values-section, .about-cta { padding: 80px 24px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .about-cta-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">&#10005;</button>
+    <a href="index.html" onclick="closeMobile()">Home</a>
+    <a href="services.html" onclick="closeMobile()">Services</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+    <a href="contact.html" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo-new.jpg" alt="RA Restoration" width="44" height="44" />
+      <span class="nav-logo-text">RA Restoration</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right"><a href="contact.html" class="nav-book">Book Now</a></div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-eyebrow">Who We Are</div>
+    <h1 class="page-hero-title">Built on passion.<br/>Driven by detail.</h1>
+  </div>
+
+  <!-- STORY -->
+  <section class="story-section">
+    <div class="story-grid">
+      <div class="story-items fade-up">
+        <div class="story-item">
+          <div class="story-bar"></div>
+          <div>
+            <div class="story-label">Founded</div>
+            <div class="story-text">Born from a passion for automotive perfection in Central Florida.</div>
+          </div>
+        </div>
+        <div class="story-item">
+          <div class="story-bar"></div>
+          <div>
+            <div class="story-label">Built</div>
+            <div class="story-text">On obsession with detail and an uncompromising standard. Every vehicle treated like it's our own.</div>
+          </div>
+        </div>
+        <div class="story-item">
+          <div class="story-bar"></div>
+          <div>
+            <div class="story-label">Trusted</div>
+            <div class="story-text">By 500+ Central Florida drivers &mdash; and growing. Our reputation is built one detail at a time.</div>
+          </div>
+        </div>
+        <div class="story-item">
+          <div class="story-bar"></div>
+          <div>
+            <div class="story-label">Today</div>
+            <div class="story-text">The premier name in restoration and detailing across the region. We come to you &mdash; anywhere in Central Florida.</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-image fade-up">
+        <img src="images/side.jpg" alt="RA Restoration detail work" width="600" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="fade-up">
+      <div class="section-eyebrow">By The Numbers</div>
+      <h2 class="section-title-lg">The results speak<br/>for themselves.</h2>
+    </div>
+    <div class="stats-grid fade-up">
+      <div class="stat-box">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Services Offered</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5&#9733;</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Mobile Service</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="fade-up">
+      <div class="section-eyebrow">Our Standards</div>
+      <h2 class="section-title-lg">What we stand for.</h2>
+    </div>
+    <div class="values-grid fade-up">
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="value-name">Precision</div>
+        <div class="value-desc">Every panel, every crevice, every surface treated with the same care. No shortcuts, ever.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div class="value-name">Reliability</div>
+        <div class="value-desc">We show up on time, every time. Appointment-based service built around your schedule.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="value-name">Passion</div>
+        <div class="value-desc">We genuinely love cars. That passion shows in every job we do, no matter the vehicle.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="about-cta fade-up">
+    <h2>Ready to experience the difference?</h2>
+    <p>Book your mobile detail today — we come to you anywhere in Central Florida.</p>
+    <div class="about-cta-actions">
+      <a href="contact.html" class="btn-white">Book Now &rarr;</a>
+      <a href="services.html" class="btn-outline">View Services</a>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-section">
+    <div class="map-section-inner">
+      <div class="map-info fade-up">
+        <div class="map-info-eyebrow">Service Area</div>
+        <div class="map-info-title">Central<br/>Florida</div>
+        <p class="map-info-desc">We come to you — mobile detailing across Orlando, Kissimmee, Sanford, Clermont, Lake Mary, and surrounding areas.</p>
+        <a href="tel:+14077297473" class="map-info-phone">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 6.1 19.79 19.79 0 011.12 2.38a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 7.91a16 16 0 006.29 6.29l1.36-1.69a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          407-729-7473
+        </a>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=Orlando,+Florida&t=&z=8&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups" title="RA Restoration service area — Central Florida"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="index.html" class="footer-brand"><img src="images/logo-new.jpg" alt="RA Restoration" width="40" height="40" loading="lazy" /><span>RA Restoration</span></a>
+    <div class="footer-copy">&copy; 2026 RA Restoration &middot; Central Florida &middot; All Rights Reserved</div>
+    <nav class="footer-nav">
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/rarestoration" target="_blank" rel="noopener" class="footer-ig">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @rarestoration
+      </a>
+    </nav>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(e => e.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+    document.getElementById('mobileClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+    function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+  </script>
+  <script>
+    (function(){
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, particles;
+      function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+      function mkParticle(){
+        return { x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.4+0.4, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, a: Math.random()*0.2+0.05 };
+      }
+      function init(){ resize(); particles = Array.from({length:90}, mkParticle); }
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+          if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+          ctx.fill();
+        });
+        for(let i=0;i<particles.length;i++){
+          for(let j=i+1;j<particles.length;j++){
+            const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+            const dist=Math.sqrt(dx*dx+dy*dy);
+            if(dist<120){
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(255,255,255,${0.06*(1-dist/120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', ()=>{ resize(); });
+      init(); draw();
+    })();
+  </script>
+</body>
+</html>

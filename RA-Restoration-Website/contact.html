@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | RA Restoration</title>
+  <meta name="description" content="Book your auto detail with RA Restoration. Call 407-729-7473 or fill out the form — we serve all of Central Florida, 7 days a week by appointment." />
+  <link rel="icon" type="image/jpeg" href="images/logo-new.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/shared.css" />
+  <style>
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+
+    /* ─── FORM SIDE ─── */
+    .form-side { padding: 60px; border-right: 1px solid var(--border); }
+    .form-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); margin-bottom: 40px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 0; }
+    .fg { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .fg label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-dim); }
+    .fg label .req { color: var(--white); margin-left: 2px; }
+    .fg input, .fg textarea { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; color: var(--white); font-family: 'Barlow', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+    .fg input::placeholder, .fg textarea::placeholder { color: var(--gray-dim); }
+    .fg input:focus, .fg textarea:focus { border-color: rgba(255,255,255,0.25); }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin-top: 4px; }
+    .cb-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--gray); cursor: pointer; }
+    .cb-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: white; cursor: pointer; flex-shrink: 0; }
+    /* Honeypot — visually hidden from real users, traps bots */
+    .form-trap { position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none; tab-index: -1; }
+    .btn-submit { width: 100%; background: var(--white); color: var(--bg); border: none; padding: 16px; border-radius: 50px; cursor: pointer; margin-top: 24px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: background 0.2s; }
+    .btn-submit:hover { background: #ddd; }
+
+    /* ─── INFO SIDE ─── */
+    .info-side { padding: 60px; position: relative; overflow: hidden; }
+    .info-watermark { position: absolute; bottom: 20px; right: -10px; font-family: 'Barlow Condensed', sans-serif; font-size: 4.5rem; font-weight: 900; letter-spacing: 4px; color: rgba(255,255,255,0.03); pointer-events: none; line-height: 1.1; text-align: right; user-select: none; }
+    .reach-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); margin-bottom: 24px; }
+    .phone-link { display: flex; align-items: center; gap: 14px; font-size: 2.4rem; font-weight: 800; color: var(--white); text-decoration: none; margin-bottom: 28px; transition: opacity 0.2s; }
+    .phone-link:hover { opacity: 0.8; }
+    .phone-link svg { width: 26px; height: 26px; stroke: white; fill: none; stroke-width: 2; flex-shrink: 0; }
+    .info-divider { height: 1px; background: var(--border); margin-bottom: 32px; }
+    .info-list { display: flex; flex-direction: column; gap: 22px; margin-bottom: 40px; }
+    .info-row { display: flex; align-items: center; gap: 16px; }
+    .info-circle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-circle svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 1.6; }
+    .info-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gray-dim); margin-bottom: 3px; }
+    .info-val { font-size: 0.95rem; font-weight: 500; color: var(--white); }
+    .map-embed { border-radius: 8px; overflow: hidden; height: 220px; border: 1px solid var(--border); }
+    .map-embed iframe { width: 100%; height: 100%; border: none; filter: grayscale(1) brightness(0.85) contrast(1.1); }
+
+    @media (max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; } .form-side { border-right: none; border-bottom: 1px solid var(--border); } }
+    @media (max-width: 768px) { .form-side, .info-side { padding: 40px 24px; } .form-row-2 { grid-template-columns: 1fr; } .phone-link { font-size: 1.8rem; } }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">&#10005;</button>
+    <a href="index.html" onclick="closeMobile()">Home</a>
+    <a href="services.html" onclick="closeMobile()">Services</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+    <a href="contact.html" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo-new.jpg" alt="RA Restoration" width="44" height="44" />
+      <span class="nav-logo-text">RA Restoration</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-right"><a href="contact.html" class="nav-book">Book Now</a></div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-eyebrow">Get In Touch</div>
+    <h1 class="page-hero-title">Book your<br/>detail today.</h1>
+  </div>
+
+  <div class="contact-grid">
+    <div class="form-side fade-up">
+      <div class="form-title">Details</div>
+      <form action="https://formspree.io/f/xnjgpoza" method="POST">
+        <!-- Honeypot field: bots fill this, humans don't see it -->
+        <div class="form-trap" aria-hidden="true">
+          <label>Leave this blank <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <input type="hidden" name="_subject" value="New Booking Request — RA Restoration" />
+
+        <div class="form-row-2">
+          <div class="fg"><label>Full Name <span class="req">*</span></label><input type="text" name="name" required autocomplete="name" /></div>
+          <div class="fg"><label>Phone <span class="req">*</span></label><input type="tel" name="phone" required autocomplete="tel" /></div>
+        </div>
+        <div class="fg"><label>Email Address <span class="req">*</span></label><input type="email" name="email" required autocomplete="email" /></div>
+        <div class="fg"><label>Vehicle Year, Make &amp; Model <span class="req">*</span></label><input type="text" name="vehicle" placeholder="e.g. 2020 BMW M3" required /></div>
+        <div class="fg">
+          <label>Services Requested</label>
+          <div class="cb-grid">
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Exterior Wash" /> Exterior Wash</label>
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Interior Cleaning" /> Interior Cleaning</label>
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Plastic Restoration" /> Plastic Restoration</label>
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Ceramic Wax" /> Ceramic Wax</label>
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Wheel Cleaning" /> Wheel Cleaning</label>
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Clay Bar Treatment" /> Clay Bar Treatment</label>
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Tire Shine" /> Tire Shine</label>
+            <label class="cb-item"><input type="checkbox" name="services[]" value="Odor Elimination" /> Odor Elimination</label>
+          </div>
+        </div>
+        <div class="fg"><label>Preferred Date &amp; Time</label><input type="text" name="datetime" placeholder="e.g. Saturday morning" /></div>
+        <div class="fg"><label>Notes</label><textarea name="notes" rows="4"></textarea></div>
+        <button type="submit" class="btn-submit">Submit Booking</button>
+      </form>
+    </div>
+
+    <div class="info-side fade-up">
+      <div class="info-watermark">RA<br/>RESTORATION</div>
+      <div class="reach-title">Reach Us</div>
+      <a href="tel:+14077297473" class="phone-link">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 6.1 19.79 19.79 0 011.12 2.38a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 7.91a16 16 0 006.29 6.29l1.36-1.69a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        407-729-7473
+      </a>
+      <div class="info-divider"></div>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-circle"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div><div class="info-lbl">Instagram</div><div class="info-val"><a href="https://www.instagram.com/rarestoration" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">@rarestoration</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-circle"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="info-lbl">Service Area</div><div class="info-val">Central Florida, FL</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="info-lbl">Hours</div><div class="info-val">By appointment &middot; 7 days</div></div>
+        </div>
+        <div class="info-row">
+          <div class="info-circle"><svg viewBox="0 0 24 24"><path d="M12 3L9.5 8.5 3 9.27l4.5 4.38L6.18 20 12 16.77 17.82 20l-1.32-6.35L21 9.27l-6.5-.77z"/></svg></div>
+          <div><div class="info-lbl">Specialty</div><div class="info-val">Ceramic wax &amp; restoration</div></div>
+        </div>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://maps.google.com/maps?q=Orlando,+Florida&t=&z=8&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups" title="RA Restoration service area map — Central Florida"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="index.html" class="footer-brand"><img src="images/logo-new.jpg" alt="RA Restoration" width="40" height="40" loading="lazy" /><span>RA Restoration</span></a>
+    <div class="footer-copy">&copy; 2026 RA Restoration &middot; Central Florida &middot; All Rights Reserved</div>
+    <nav class="footer-nav">
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/rarestoration" target="_blank" rel="noopener" class="footer-ig">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @rarestoration
+      </a>
+    </nav>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(e => e.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+    document.getElementById('mobileClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+    function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+  </script>
+  <script>
+    (function(){
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, particles;
+      function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+      function mkParticle(){
+        return { x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.4+0.4, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, a: Math.random()*0.2+0.05 };
+      }
+      function init(){ resize(); particles = Array.from({length:90}, mkParticle); }
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+          if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+          ctx.fill();
+        });
+        for(let i=0;i<particles.length;i++){
+          for(let j=i+1;j<particles.length;j++){
+            const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+            const dist=Math.sqrt(dx*dx+dy*dy);
+            if(dist<120){
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(255,255,255,${0.06*(1-dist/120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', ()=>{ resize(); });
+      init(); draw();
+    })();
+  </script>
+</body>
+</html>
